@@ -1,42 +1,36 @@
-import java.util.Arrays;
-
 class Solution {
     public int threeSumClosest(int[] nums, int target) {
-        // Step 1: Sort the array to use the two-pointer technique
         Arrays.sort(nums);
-        
-        // Initialize closestSum with the sum of the first three numbers
-        int closestSum = nums[0] + nums[1] + nums[2];
-        int n = nums.length;
+        int l=nums.length;
 
-        // Step 2: Iterate through each element as the first fixed element
-        for (int i = 0; i < n - 2; i++) {
-            int left = i + 1;
-            int right = n - 1;
+        int diff=Integer.MAX_VALUE;
+        int cl=target;
+        for(int i=0; i<l-2; i++){
+            if(i>0 && nums[i]==nums[i-1])continue;
 
-            // Step 3: Use two pointers to find the closest sum
-            while (left < right) {
-                int currentSum = nums[i] + nums[left] + nums[right];
+            int s=i+1;
+            int e=l-1;
+            while(s<e){
+                int tsum=nums[i]+nums[s]+nums[e];
+                int min=Math.min(target, tsum);
+                int max=Math.max(target,tsum);
+                int diff2=Math.abs(max-min);
+                if(diff2<diff){
+                    cl=tsum;
+                    diff=diff2;
 
-                // If exact target is found, return immediately
-                if (currentSum == target) {
-                    return currentSum;
+                    // while(s<e && nums[s]==nums[s+1])s++;
+                    // while(s<e && nums[e]==nums[e-1])e--;
+                    
+                    if(tsum<target)s++;
+                    else e--;
                 }
+                else if(tsum<target)s++;
+                else e--;
 
-                // Update closestSum if currentSum is closer to target
-                if (Math.abs(currentSum - target) < Math.abs(closestSum - target)) {
-                    closestSum = currentSum;
-                }
-
-                // Adjust pointers based on current sum comparison
-                if (currentSum < target) {
-                    left++;
-                } else {
-                    right--;
-                }
             }
-        }
 
-        return closestSum;
+        }
+        return cl;
     }
 }
