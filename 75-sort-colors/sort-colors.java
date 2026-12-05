@@ -36,22 +36,6 @@ class Solution {
                 int temp=nums[high];
                 nums[high]=nums[mid];
                 nums[mid]=temp;
-
-                // if(nums[mid]==0){
-                //     if(nums[low]==1){
-                //         int temp2=nums[low];
-                //         nums[low]=nums[mid];
-                //         nums[mid]=temp2;
-                //     }
-                //     else if(nums[low]==0){
-                //         int temp2=nums[low+1];
-                //         nums[low+1]=nums[mid];
-                //         nums[mid]=temp2;
-                //         low++;
-                //     }
-                // }
-
-
                 high--;
             }
         }
