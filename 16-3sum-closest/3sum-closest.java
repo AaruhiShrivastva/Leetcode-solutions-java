@@ -14,9 +14,7 @@ class Solution {
                 int tsum=nums[i]+nums[s]+nums[e];
                 if(tsum==target)return tsum;
 
-                int min=Math.min(target, tsum);
-                int max=Math.max(target,tsum);
-                int diff2=Math.abs(max-min);
+                int diff2=Math.abs(target-tsum);
                 if(diff2<diff){
                     cl=tsum;
                     diff=diff2;
