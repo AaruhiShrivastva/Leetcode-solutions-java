@@ -13,18 +13,16 @@ class Solution {
             while(s<e){
                 int tsum=nums[i]+nums[s]+nums[e];
                 if(tsum==target)return tsum;
-                
+
                 int min=Math.min(target, tsum);
                 int max=Math.max(target,tsum);
                 int diff2=Math.abs(max-min);
                 if(diff2<diff){
                     cl=tsum;
                     diff=diff2;
-                    
-                    if(tsum<target)s++;
-                    else e--;
                 }
-                else if(tsum<target)s++;
+
+                if(tsum<target)s++;
                 else e--;
 
             }
