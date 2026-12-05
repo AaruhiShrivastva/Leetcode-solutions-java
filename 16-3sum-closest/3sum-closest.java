@@ -12,15 +12,14 @@ class Solution {
             int e=l-1;
             while(s<e){
                 int tsum=nums[i]+nums[s]+nums[e];
+                if(tsum==target)return tsum;
+                
                 int min=Math.min(target, tsum);
                 int max=Math.max(target,tsum);
                 int diff2=Math.abs(max-min);
                 if(diff2<diff){
                     cl=tsum;
                     diff=diff2;
-
-                    // while(s<e && nums[s]==nums[s+1])s++;
-                    // while(s<e && nums[e]==nums[e-1])e--;
                     
                     if(tsum<target)s++;
                     else e--;
