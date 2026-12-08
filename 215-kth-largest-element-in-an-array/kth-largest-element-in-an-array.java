@@ -23,6 +23,8 @@ class Solution {
         // }
 
         // return nums[l-k];
+
+        //method-2
         int max=nums[0];
         int min=nums[0];
         for(int n: nums){
@@ -43,5 +45,43 @@ class Solution {
         }
         return -1;
 
-    }
+
+        //method-3
+
+    //     int l=nums.length;
+    //     int low=0;
+    //     int high=l-1;
+    //     k=l-k;
+    //     while(low<=high){
+    //         int p=findKlargest(nums, low, high);
+
+    //         if(p==k){
+    //             return nums[p];
+    //         }
+    //         else if(p<k)low=p+1;
+    //         else high=p-1;;
+    //     }
+    //     return -1;
+    // }
+
+    //      int findKlargest(int[] nums, int l, int h){
+    //         int pivot=nums[h];
+    //         int i=l;
+    //         for(int j=l; j<h; j++){
+    //             if(nums[j]<=pivot){
+    //                 int temp=nums[i];
+    //                 nums[i]=nums[j];
+    //                 nums[j]=temp;
+    //                 i++;
+    //             }
+
+    //         }
+
+    //         int temp=nums[i];
+    //         nums[i]=nums[h];
+    //         nums[h]=temp;
+
+    //         return i;
+        }
+
 }
