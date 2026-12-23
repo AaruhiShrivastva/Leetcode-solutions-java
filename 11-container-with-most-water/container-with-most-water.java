@@ -4,11 +4,12 @@ class Solution {
         int s=0;
         int e=l-1;
         int ar=0;
-        while(s<=e){
-            int a1=Math.min(h[s], h[e]) * (e-s);
+        while(s<e){
+            int h_min=Math.min(h[s], h[e]);
+            int a1=h_min * (e-s);
             ar= Math.max(ar, a1);
-            if(h[s]<h[e])s++;
-            else e--;
+            while(s<e && h[s]<=h_min)s++;
+            while(s<e && h[e]<=h_min) e--;
         }
 
         return ar;
